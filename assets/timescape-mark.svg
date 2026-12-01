@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">TIMESCAPE emblem</title>
+  <desc id="desc">A refined watch dial with a central T monogram.</desc>
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d7f3ff"/>
+      <stop offset=".48" stop-color="#8fd8f5"/>
+      <stop offset="1" stop-color="#477d98"/>
+    </linearGradient>
+  </defs>
+  <rect x="39" y="2" width="18" height="9" rx="3" fill="url(#metal)" opacity=".9"/>
+  <rect x="39" y="85" width="18" height="9" rx="3" fill="url(#metal)" opacity=".9"/>
+  <circle cx="48" cy="48" r="39" fill="#0b1117" stroke="url(#metal)" stroke-width="2.4"/>
+  <circle cx="48" cy="48" r="33" fill="none" stroke="#8fd8f5" stroke-opacity=".42" stroke-width=".8"/>
+  <g stroke="#bfeaff" stroke-linecap="round" opacity=".9">
+    <path d="M48 17v5 M48 74v5 M17 48h5 M74 48h5" stroke-width="2"/>
+    <path d="M26.1 26.1l3.5 3.5 M66.4 66.4l3.5 3.5 M69.9 26.1l-3.5 3.5 M29.6 66.4l-3.5 3.5" stroke-width="1.2"/>
+  </g>
+  <path d="M29 33h38v7H52v27h-8V40H29z" fill="url(#metal)"/>
+  <circle cx="48" cy="48" r="2.5" fill="#f4fbff"/>
+</svg>

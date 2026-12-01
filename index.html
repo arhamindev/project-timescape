@@ -1,0 +1,1164 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>TIMESCAPE | Fine Timepieces</title>
+    <link rel="icon" type="image/svg+xml" href="assets/timescape-mark.svg" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+
+  <body>
+    <div class="page-loader" id="pageLoader" role="status" aria-label="Loading TIMESCAPE">
+      <div class="wl">
+        <svg class="wl-watch" viewBox="0 -36 200 272" role="img" aria-label="Watch loading animation" focusable="false">
+          <defs>
+            <radialGradient id="wlDialG" cx="50%" cy="38%" r="75%">
+              <stop offset="0" stop-color="#16212a" />
+              <stop offset=".7" stop-color="#0d1319" />
+              <stop offset="1" stop-color="#080b0f" />
+            </radialGradient>
+            <linearGradient id="wlStrapT" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#26343e" />
+              <stop offset="1" stop-color="#26343e" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="wlStrapB" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#26343e" />
+              <stop offset="1" stop-color="#26343e" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="wlSheenG" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#fff" stop-opacity="0" />
+              <stop offset=".5" stop-color="#fff" stop-opacity=".16" />
+              <stop offset="1" stop-color="#fff" stop-opacity="0" />
+            </linearGradient>
+            <clipPath id="wlClip">
+              <circle cx="100" cy="100" r="77" />
+            </clipPath>
+          </defs>
+
+          <rect class="wl-strap" x="72" y="-34" width="56" height="64" rx="6" fill="url(#wlStrapT)" />
+          <rect class="wl-strap" x="72" y="170" width="56" height="64" rx="6" fill="url(#wlStrapB)" />
+
+          <rect class="wl-crown" x="183" y="92" width="8" height="16" rx="2.4" />
+
+          <circle class="wl-ring" cx="100" cy="100" r="84" />
+          <circle class="wl-ring2" cx="100" cy="100" r="79.5" />
+
+          <g class="wl-dial">
+            <circle cx="100" cy="100" r="77" fill="url(#wlDialG)" />
+
+            <g class="wl-min" id="wlMinuteMarks"></g>
+
+            <g id="wlHourMarks"></g>
+            <text class="wl-dtxt" x="100" y="70" text-anchor="middle">TIMESCAPE</text>
+            <text class="wl-dsub" x="100" y="138" text-anchor="middle">AUTOMATIC</text>
+          </g>
+
+          <g class="wl-hand wl-hour">
+            <path d="M100 48 L104 99 L100 108 L96 99 Z" />
+            <path class="wl-lume" d="M100 56 L101.8 90 L98.2 90 Z" />
+          </g>
+          <g class="wl-hand wl-minute">
+            <path d="M100 30 L102.8 99 L100 110 L97.2 99 Z" />
+            <path class="wl-lume" d="M100 38 L101.4 92 L98.6 92 Z" />
+          </g>
+          <g class="wl-hand wl-second">
+            <line x1="100" y1="118" x2="100" y2="27" />
+            <circle cx="100" cy="118" r="3.2" />
+            <circle cx="100" cy="42" r="2.2" />
+          </g>
+
+          <circle class="wl-cap" cx="100" cy="100" r="4.6" />
+          <circle cx="100" cy="100" r="1.8" fill="#0b0f13" />
+
+          <g clip-path="url(#wlClip)">
+            <rect class="wl-sheen" x="-50" y="0" width="38" height="200" fill="url(#wlSheenG)" />
+          </g>
+        </svg>
+        <div class="wl-brand">TIMESCAPE</div>
+        <div class="wl-sub">FINE TIMEPIECES</div>
+      </div>
+    </div>
+    <script src="js/loader.js"></script>
+    <div class="app">
+      <header>
+        <div class="brand-cluster">
+          <a class="logo" href="#home" style="text-decoration: none">TIMESCAPE<span>FINE TIMEPIECES</span></a>
+          <div class="visitor-counter" aria-live="polite" title="Visits recorded on this browser">
+            <span>VISITS ON THIS DEVICE</span><strong id="visitorCount">0</strong>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="currency-switch" id="currencySwitch">
+            <button class="active" data-cur="USD" type="button">USD</button>
+            <button data-cur="PKR" type="button">PKR</button>
+          </div>
+          <button aria-label="Open cart" class="icon-btn" id="cartToggle">
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span class="count" id="cartCount">0</span>
+          </button>
+        </div>
+        <button
+          aria-label="Open TIMESCAPE navigation"
+          class="mobile-toggle"
+          id="mobileToggle"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+          type="button"
+        >
+          <img src="assets/timescape-mark.svg" alt="" width="42" height="42" />
+        </button>
+      </header>
+
+      <div class="nav-backdrop" id="navBackdrop" hidden></div>
+      <aside class="mobile-nav" id="mobileNav" aria-label="TIMESCAPE navigation" aria-hidden="true" inert>
+        <div class="drawer-heading">
+          <img src="assets/timescape-mark.svg" alt="TIMESCAPE emblem" width="46" height="46" />
+          <div><strong>TIMESCAPE</strong><span>FINE TIMEPIECES</span></div>
+          <button class="close-mobile" id="closeMobile" aria-label="Close menu" type="button">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p class="drawer-kicker">EXPLORE THE COLLECTION</p>
+        <nav class="drawer-links" aria-label="Website sections">
+          <a data-section-link href="#home"><span>01</span>Home</a>
+          <a data-section-link href="#collection"><span>02</span>Products</a>
+          <a data-section-link href="#price-list"><span>03</span>Price List</a>
+          <a data-section-link href="#craft"><span>04</span>Technology</a>
+          <a data-section-link href="#visit"><span>05</span>Store Locator</a>
+          <a data-section-link href="#support"><span>06</span>Support</a>
+          <a data-section-link href="#about"><span>07</span>About Us</a>
+          <a data-section-link href="#portfolio"><span>08</span>Gallery</a>
+          <a data-section-link href="#private"><span>09</span>Private Editions</a>
+          <a data-section-link href="#contact"><span>10</span>Contact</a>
+          <a data-section-link href="#sitemap"><span>11</span>Sitemap</a>
+        </nav>
+        <div class="drawer-bottom">
+          <div class="m-currency" id="mCurrency" role="group" aria-label="Currency">
+            <button type="button" data-cur="USD" class="active">USD</button
+            ><button type="button" data-cur="PKR">PKR</button>
+          </div>
+          <a class="m-wa" id="mWa" href="https://wa.me/923013354964" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </aside>
+      <main>
+        <section class="hero" id="home">
+          <div>
+            <div class="eyebrow">Independent horology · Future heirlooms</div>
+            <h1>Precision for<br />the Next Era.</h1>
+            <p>
+              Architectural design. Mechanical soul. Discover a considered collection of timepieces made to mark your
+              own milestones.
+            </p>
+            <a class="btn" href="#collection">Explore the Collection</a
+            ><a class="btn btn-outline" href="#private">Private Editions</a>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-watch hero-slider" id="heroSlider" aria-live="polite">
+              <img alt="Meridian Blue wristwatch" class="slide active" src="assets/images/blue.jpg" />
+            </div>
+            <div class="hero-meta">
+              <a href="#collection" id="heroName">Meridian Blue</a><span id="heroPrice"></span>
+            </div>
+            <div class="hero-dots" id="heroDots" role="tablist" aria-label="Featured watches"></div>
+          </div>
+        </section>
+        <div class="trust">
+          <span>Automatic Movements</span><span>Sapphire Crystal</span><span>Crafted to Endure</span
+          ><span>2-Year Warranty</span>
+        </div>
+
+        <section class="kibori-experience" id="experience" aria-label="TIMESCAPE interactive craft experience">
+          <div class="kx-topline">
+            <span>TIMESCAPE / FIELD NOTES 001</span><span>CRAFTED IN SILENCE · BUILT TO LAST</span>
+          </div>
+          <div class="kx-intro">
+            <div>
+              <span class="kx-kicker">THE ART OF TIMEKEEPING</span>
+              <h2>Every second<br /><em>has a story.</em></h2>
+            </div>
+            <p>
+              Look closer. A timepiece is more than its silhouette, it is a meeting of material, motion and human
+              patience. Explore the details that make each TIMESCAPE watch distinct.
+            </p>
+          </div>
+          <div class="kx-stage" id="kxStage">
+            <div class="kx-orbit kx-orbit-one"></div>
+            <div class="kx-orbit kx-orbit-two"></div>
+            <div class="kx-image-wrap">
+              <img
+                id="kxMainImage"
+                src="assets/images/skeleton-detail.jpg"
+                alt="Intricate skeleton watch movement"
+                loading="eager"
+                onerror="
+                  this.onerror = null;
+                  this.src = 'assets/images/skeleton-detail.jpg';
+                "
+              /><span class="kx-image-index" id="kxIndex">01 / 03</span>
+            </div>
+            <div class="kx-stage-copy">
+              <span class="kx-kicker" id="kxLabel">01 · THE MOVEMENT</span>
+              <h3 id="kxTitle">Precision in<br />every motion.</h3>
+              <p id="kxDescription">
+                A glimpse into the mechanical heart: layered components, considered geometry and the quiet rhythm of a
+                carefully assembled movement.
+              </p>
+              <a class="kx-link" href="#collection"
+                >DISCOVER THE COLLECTION <span><i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i></span
+              ></a>
+            </div>
+            <div class="kx-controls">
+              <button type="button" class="kx-arrow" id="kxPrev" aria-label="Previous craft detail">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              </button>
+              <div class="kx-progress"><span id="kxProgress"></span></div>
+              <button type="button" class="kx-arrow" id="kxNext" aria-label="Next craft detail">
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <div class="kx-chapters" role="tablist" aria-label="Craft chapters">
+            <button class="kx-chapter active" type="button" role="tab" aria-selected="true" data-kx="0">
+              <span>01</span><b>The movement</b><small>MECHANICAL SOUL</small>
+            </button>
+            <button class="kx-chapter" type="button" role="tab" aria-selected="false" data-kx="1">
+              <span>02</span><b>The finish</b><small>LIGHT & TEXTURE</small>
+            </button>
+            <button class="kx-chapter" type="button" role="tab" aria-selected="false" data-kx="2">
+              <span>03</span><b>The presence</b><small>MADE TO BE WORN</small>
+            </button>
+          </div>
+          <div class="kx-bottomline">
+            <span>DESIGNED WITH INTENTION</span
+            ><span>SCROLL TO EXPLORE <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></span>
+          </div>
+        </section>
+
+        <section id="collection">
+          <div class="section-head">
+            <div class="eyebrow">A considered collection</div>
+            <h2>Timepieces with Presence</h2>
+            <p>Distinctive silhouettes. Mechanical precision. Quiet confidence.</p>
+          </div>
+          <div class="collection-tools">
+            <input
+              aria-label="Search watches"
+              id="watchSearch"
+              placeholder="Search watches, styles or movement..."
+              type="search"
+            />
+            <select aria-label="Filter product line-up" id="watchFilter">
+              <option value="all">All product line-ups</option>
+              <option value="Vintage">Vintage</option>
+              <option value="Luxury">Luxury</option>
+              <option value="Smart Watches">Smart Watches</option>
+              <option value="Sports">Sports Watches</option>
+              <option value="Clocks">Clocks</option>
+            </select>
+            <select aria-label="Sort watches" id="watchSort">
+              <option value="featured">Featured</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+            <span id="resultCount">9 timepieces</span>
+          </div>
+          <div class="products" id="productGrid">
+            <article
+              data-detail="assets/images/blue-detail.jpg"
+              data-tag="STUDIO VIEW"
+              class="product"
+              data-category="Automatic"
+              data-description="A deep blue dial, polished steel bracelet and a clean date display. A confident everyday automatic."
+              data-image="assets/images/blue.jpg"
+              data-name="Meridian Blue"
+              data-lineups="Luxury"
+              data-price="1290"
+              data-wrist="assets/images/blue-closeup.jpg"
+            >
+              <div class="product-img">
+                <img alt="Meridian Blue steel luxury watch" src="assets/images/blue.jpg" /><span class="photo-tag"
+                  >STUDIO VIEW</span
+                ><button class="photo-toggle" type="button">
+                  View close-up <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="product-info">
+                <small>Automatic · Steel</small>
+                <h3>Meridian Blue</h3>
+                <p>Deep blue dial with a refined steel finish.</p>
+                <div class="product-bottom">
+                  <span class="price">$1,290</span
+                  ><button class="add" data-name="Meridian Blue" data-price="1290">Add to Bag</button>
+                </div>
+                <div class="product-actions">
+                  <button class="wish" data-wish="Meridian Blue">
+                    <i class="fa-regular fa-heart" aria-hidden="true"></i> Wishlist</button
+                  ><button class="details-btn">
+                    View Details <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+            <article
+              data-detail="assets/images/gold-detail.jpg"
+              data-tag="WRIST VIEW"
+              class="product"
+              data-category="Dress"
+              data-description="Warm gold finishing and a black dial give this dress piece a quiet, formal presence."
+              data-image="assets/images/gold.jpg"
+              data-name="Aurelia Gold"
+              data-lineups="Vintage|Luxury"
+              data-price="1690"
+              data-wrist="assets/images/gold-closeup.jpg"
+            >
+              <div class="product-img">
+                <img alt="Aurelia Gold wristwatch" src="assets/images/gold.jpg" /><span class="photo-tag"
+                  >WRIST VIEW</span
+                ><button class="photo-toggle" type="button">
+                  View close-up <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="product-info">
+                <small>Dress · Gold finish</small>
+                <h3>Aurelia Gold</h3>
+                <p>Warm metal tones for a timeless evening look.</p>
+                <div class="product-bottom">
+                  <span class="price">$1,690</span
+                  ><button class="add" data-name="Aurelia Gold" data-price="1690">Add to Bag</button>
+                </div>
+                <div class="product-actions">
+                  <button class="wish" data-wish="Aurelia Gold">
+                    <i class="fa-regular fa-heart" aria-hidden="true"></i> Wishlist</button
+                  ><button class="details-btn">
+                    View Details <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+            <article
+              data-detail="assets/images/chrono-detail.jpg"
+              data-tag="STUDIO VIEW"
+              class="product"
+              data-category="Chronograph"
+              data-description="A black chronograph with gold accents, designed for a sharper, sport-inspired profile."
+              data-image="assets/images/chrono.jpg"
+              data-name="Nocturne Chrono"
+              data-lineups="Luxury|Sports"
+              data-price="2180"
+              data-wrist="assets/images/chrono-closeup.jpg"
+            >
+              <div class="product-img">
+                <img alt="Nocturne black chronograph" src="assets/images/chrono.jpg" /><span class="photo-tag"
+                  >STUDIO VIEW</span
+                ><button class="photo-toggle" type="button">
+                  View close-up <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="product-info">
+                <small>Chronograph · Sport</small>
+                <h3>Nocturne Chrono</h3>
+                <p>Technical detailing with a dark, confident finish.</p>
+                <div class="product-bottom">
+                  <span class="price">$2,180</span
+                  ><button class="add" data-name="Nocturne Chrono" data-price="2180">Add to Bag</button>
+                </div>
+                <div class="product-actions">
+                  <button class="wish" data-wish="Nocturne Chrono">
+                    <i class="fa-regular fa-heart" aria-hidden="true"></i> Wishlist</button
+                  ><button class="details-btn">
+                    View Details <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+            <article
+              data-detail="assets/images/green-detail.jpg"
+              data-tag="WRIST VIEW"
+              class="product"
+              data-category="Automatic"
+              data-description="A green dial and brushed steel bracelet bring a fresh character to a versatile automatic design."
+              data-image="assets/images/green.jpg"
+              data-name="Verdant 40"
+              data-lineups="Luxury"
+              data-price="1480"
+              data-wrist="assets/images/green-closeup.jpg"
+            >
+              <div class="product-img">
+                <img alt="Verdant green dial watch on wrist" src="assets/images/green.jpg" /><span class="photo-tag"
+                  >WRIST VIEW</span
+                ><button class="photo-toggle" type="button">
+                  View close-up <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="product-info">
+                <small>Automatic · Green dial</small>
+                <h3>Verdant 40</h3>
+                <p>A distinctive green dial with a polished bracelet.</p>
+                <div class="product-bottom">
+                  <span class="price">$1,480</span
+                  ><button class="add" data-name="Verdant 40" data-price="1480">Add to Bag</button>
+                </div>
+                <div class="product-actions">
+                  <button class="wish" data-wish="Verdant 40">
+                    <i class="fa-regular fa-heart" aria-hidden="true"></i> Wishlist</button
+                  ><button class="details-btn">
+                    View Details <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+            <article
+              data-detail="assets/images/skeleton-detail.jpg"
+              data-tag="STUDIO VIEW"
+              class="product"
+              data-category="Skeleton"
+              data-description="An open-worked mechanical-inspired face makes the movement the centre of attention."
+              data-image="assets/images/skeleton.jpg"
+              data-name="Axiom Skeleton"
+              data-lineups="Luxury"
+              data-price="2490"
+              data-wrist="assets/images/skeleton-closeup.jpg"
+            >
+              <div class="product-img">
+                <img alt="Axiom skeleton mechanical watch" src="assets/images/skeleton.jpg" /><span class="photo-tag"
+                  >STUDIO VIEW</span
+                ><button class="photo-toggle" type="button">
+                  View close-up <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="product-info">
+                <small>Skeleton · Mechanical</small>
+                <h3>Axiom Skeleton</h3>
+                <p>An expressive open-worked dial with intricate detail.</p>
+                <div class="product-bottom">
+                  <span class="price">$2,490</span
+                  ><button class="add" data-name="Axiom Skeleton" data-price="2490">Add to Bag</button>
+                </div>
+                <div class="product-actions">
+                  <button class="wish" data-wish="Axiom Skeleton">
+                    <i class="fa-regular fa-heart" aria-hidden="true"></i> Wishlist</button
+                  ><button class="details-btn">
+                    View Details <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+            <article
+              data-detail="assets/images/rose-detail.jpg"
+              data-tag="WRIST VIEW"
+              class="product"
+              data-category="Dress"
+              data-description="Rose-gold tones and a rich leather strap create a warm, understated dress watch."
+              data-image="assets/images/rose.jpg"
+              data-name="Rosewood Classic"
+              data-lineups="Vintage|Luxury"
+              data-price="1790"
+              data-wrist="assets/images/rose-closeup.jpg"
+            >
+              <div class="product-img">
+                <img alt="Rosewood classic wristwatch" src="assets/images/rose.jpg" /><span class="photo-tag"
+                  >WRIST VIEW</span
+                ><button class="photo-toggle" type="button">
+                  View close-up <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="product-info">
+                <small>Dress · Leather</small>
+                <h3>Rosewood Classic</h3>
+                <p>Rose-gold warmth paired with a leather strap.</p>
+                <div class="product-bottom">
+                  <span class="price">$1,790</span
+                  ><button class="add" data-name="Rosewood Classic" data-price="1790">Add to Bag</button>
+                </div>
+                <div class="product-actions">
+                  <button class="wish" data-wish="Rosewood Classic">
+                    <i class="fa-regular fa-heart" aria-hidden="true"></i> Wishlist</button
+                  ><button class="details-btn">
+                    View Details <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+            <article
+              data-detail="assets/images/meridian-night-detail.jpg"
+              data-tag="STUDIO VIEW"
+              class="product extra-watch"
+              data-category="Automatic"
+              data-description="A darker interpretation of the Meridian collection, with a crisp dial and a versatile steel case."
+              data-image="assets/images/meridian-night.jpg"
+              data-name="Meridian Night"
+              data-lineups="Luxury"
+              data-price="1590"
+              data-wrist="assets/images/meridian-night-closeup.jpg"
+            >
+              <div class="product-img">
+                <img alt="Meridian Night blue dial watch" src="assets/images/meridian-night.jpg" /><span
+                  class="photo-tag"
+                  >STUDIO VIEW</span
+                ><button class="photo-toggle" type="button">
+                  View close-up <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="product-info">
+                <small>Automatic · Limited</small>
+                <h3>Meridian Night</h3>
+                <p>A midnight variation with a crisp blue dial.</p>
+                <div class="product-bottom">
+                  <span class="price">$1,590</span
+                  ><button class="add" data-name="Meridian Night" data-price="1590">Add to Bag</button>
+                </div>
+                <div class="product-actions">
+                  <button class="wish" data-wish="Meridian Night">
+                    <i class="fa-regular fa-heart" aria-hidden="true"></i> Wishlist</button
+                  ><button class="details-btn">
+                    View Details <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+            <article
+              data-detail="assets/images/obsidian-sport-detail.jpg"
+              data-tag="STUDIO VIEW"
+              class="product extra-watch"
+              data-category="Sport"
+              data-description="A bold sport profile with a dark case, luminous markers and precise chronograph styling."
+              data-image="assets/images/obsidian-sport.jpg"
+              data-name="Obsidian Sport"
+              data-lineups="Luxury|Sports"
+              data-price="1990"
+              data-wrist="assets/images/obsidian-sport-closeup.jpg"
+            >
+              <div class="product-img">
+                <img alt="Obsidian sport chronograph" src="assets/images/obsidian-sport.jpg" /><span class="photo-tag"
+                  >STUDIO VIEW</span
+                ><button class="photo-toggle" type="button">
+                  View close-up <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="product-info">
+                <small>Sport · Chronograph</small>
+                <h3>Obsidian Sport</h3>
+                <p>A bold, technical profile for everyday motion.</p>
+                <div class="product-bottom">
+                  <span class="price">$1,990</span
+                  ><button class="add" data-name="Obsidian Sport" data-price="1990">Add to Bag</button>
+                </div>
+                <div class="product-actions">
+                  <button class="wish" data-wish="Obsidian Sport">
+                    <i class="fa-regular fa-heart" aria-hidden="true"></i> Wishlist</button
+                  ><button class="details-btn">
+                    View Details <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+            <article
+              data-detail="assets/images/axiom-reserve-detail.jpg"
+              data-tag="STUDIO VIEW"
+              class="product extra-watch"
+              data-category="Skeleton"
+              data-description="A collector-focused edition with a dramatic mechanical display and polished casework."
+              data-image="assets/images/axiom-reserve.jpg"
+              data-name="Axiom Reserve"
+              data-lineups="Luxury"
+              data-price="2790"
+              data-wrist="assets/images/axiom-reserve-closeup.jpg"
+            >
+              <div class="product-img">
+                <img alt="Axiom Reserve skeleton watch" src="assets/images/axiom-reserve.jpg" /><span class="photo-tag"
+                  >STUDIO VIEW</span
+                ><button class="photo-toggle" type="button">
+                  View close-up <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="product-info">
+                <small>Skeleton · Reserve</small>
+                <h3>Axiom Reserve</h3>
+                <p>A collector-inspired edition with open mechanics.</p>
+                <div class="product-bottom">
+                  <span class="price">$2,790</span
+                  ><button class="add" data-name="Axiom Reserve" data-price="2790">Add to Bag</button>
+                </div>
+                <div class="product-actions">
+                  <button class="wish" data-wish="Axiom Reserve">
+                    <i class="fa-regular fa-heart" aria-hidden="true"></i> Wishlist</button
+                  ><button class="details-btn">
+                    View Details <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="price-list-wrap" id="price-list">
+            <div class="price-list-heading">
+              <div>
+                <span class="eyebrow">Transparent pricing</span>
+                <h3>Complete Price List</h3>
+                <p>All currently listed TIMESCAPE timepieces, with prices that follow the selected currency.</p>
+              </div>
+              <a class="text-link" href="#collection"
+                >Back to collection <i class="fa-solid fa-arrow-up" aria-hidden="true"></i
+              ></a>
+            </div>
+            <div class="table-scroll">
+              <table class="price-list-table">
+                <thead>
+                  <tr>
+                    <th>Timepiece</th>
+                    <th>Product line-up</th>
+                    <th>Movement / style</th>
+                    <th class="price-cell">Price</th>
+                  </tr>
+                </thead>
+                <tbody id="priceListBody">
+                  <tr>
+                    <td colspan="4">Loading price list…</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="price-disclaimer">
+              Displayed prices are sample catalogue prices for this front-end project and should be confirmed before
+              commercial use.
+            </p>
+          </div>
+          <p class="empty-results" hidden="" id="emptyResults">No timepieces match your search.</p>
+        </section>
+
+        <section class="live-time" id="live-time">
+          <div class="live-copy">
+            <div class="eyebrow">TIMESCAPE · Live time display</div>
+            <h2>Time, in Its<br />Purest Form.</h2>
+            <p>
+              A live mechanical-inspired display, synchronised to Pakistan Standard Time. The hands move continuously
+              with the passing seconds.
+            </p>
+            <div class="live-date" id="liveDate">Loading date…</div>
+            <div class="live-digital" id="liveDigital">--:--:--</div>
+            <small class="timezone-label">PAKISTAN STANDARD TIME · UTC +05:00</small>
+          </div>
+          <div class="watch-stage">
+            <div aria-label="Live analog clock showing current Pakistan Standard Time" class="live-watch" role="img">
+              <div class="watch-bezel">
+                <div class="watch-dial">
+                  <div class="watch-markers"></div>
+                  <span class="numeral n12">12</span><span class="numeral n3">3</span><span class="numeral n6">6</span
+                  ><span class="numeral n9">9</span>
+                  <div class="date-window" id="watchDate">06</div>
+                  <div class="hand hour-hand" id="hourHand"></div>
+                  <div class="hand minute-hand" id="minuteHand"></div>
+                  <div class="hand second-hand" id="secondHand"></div>
+                  <div class="hand-pin"></div>
+                  <div class="dial-brand">TIMESCAPE<small>FINE TIMEPIECES</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="story" id="craft">
+          <div class="story-art"><img alt="Watchmaking detail" src="assets/images/skeleton.jpg" /></div>
+          <div>
+            <div class="eyebrow">Engineered with intention</div>
+            <h2>Quiet Luxury.<br />Technical Precision.</h2>
+            <p>
+              Every curve, surface, and component is considered. From sapphire crystal to the measured rhythm of an
+              automatic movement, TIMESCAPE timepieces balance contemporary form with enduring mechanics.
+            </p>
+            <p>Designed to become part of your story, not a passing trend.</p>
+            <a class="btn" href="#collection">Explore the Collection</a>
+          </div>
+        </section>
+
+        <section class="about-section" id="about">
+          <div class="about-copy">
+            <span class="eyebrow">About TIMESCAPE</span>
+            <h2>A considered approach to every second.</h2>
+            <p>
+              TIMESCAPE is a concept luxury timepiece destination built around thoughtful design, watchmaking detail and
+              a personal approach to selecting a watch.
+            </p>
+            <p>
+              Our project brings product discovery, watch information, a visual gallery and customer support pathways
+              together in one responsive experience.
+            </p>
+            <div class="about-values">
+              <div><strong>01</strong><span>Design with intention</span></div>
+              <div><strong>02</strong><span>Respect for craftsmanship</span></div>
+              <div><strong>03</strong><span>Service-led discovery</span></div>
+            </div>
+            <p class="content-note">
+              Project note: this is the website's concept introduction, not a verified corporate history.
+            </p>
+          </div>
+          <div class="about-image">
+            <img src="assets/images/axiom-reserve.jpg" alt="TIMESCAPE signature timepiece" loading="lazy" />
+          </div>
+        </section>
+
+        <section class="private-edit" id="private">
+          <div>
+            <div class="eyebrow">Private editions · Limited releases</div>
+            <h2>Rare by Design.<br />Available by Invitation.</h2>
+            <p>
+              Discover special editions and considered releases created in small numbers. Join our private client list
+              for first access to new arrivals, collector previews, and exclusive TIMESCAPE updates.
+            </p>
+            <a class="btn" href="#portfolio">View Signature Pieces</a>
+          </div>
+          <img alt="Signature luxury timepiece" src="assets/images/rose.jpg" />
+        </section>
+
+        <section class="portfolio" id="portfolio">
+          <div class="section-head">
+            <div class="eyebrow">TIMESCAPE portfolio</div>
+            <h2>Objects of Distinction</h2>
+            <p>Explore the timepieces from every angle: on the wrist, in the studio, and within the mechanics.</p>
+          </div>
+          <div aria-label="Portfolio filters" class="portfolio-filters" role="group">
+            <button class="active" data-gallery-filter="all">All stories</button
+            ><button data-gallery-filter="wrist">On the wrist</button
+            ><button data-gallery-filter="studio">Studio</button><button data-gallery-filter="detail">Details</button>
+          </div>
+          <div class="portfolio-grid" id="portfolioGrid">
+            <button
+              aria-label="Open gold wristwatch photograph"
+              class="portfolio-tile tall"
+              data-category="wrist"
+              data-image="assets/images/gold.jpg"
+              data-kind="wrist"
+            >
+              <img alt="Gold watch worn on wrist" src="assets/images/gold.jpg" /><span class="portfolio-caption"
+                ><small>01 / WRIST STUDY</small><strong>Presence, in Motion</strong
+                ><em
+                  >See the watch in its natural setting
+                  <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i></em
+              ></span>
+            </button>
+            <button
+              aria-label="Open blue dial studio photograph"
+              class="portfolio-tile"
+              data-category="studio"
+              data-image="assets/images/blue.jpg"
+              data-kind="studio"
+            >
+              <img alt="Blue dial steel watch in studio" src="assets/images/blue.jpg" /><span class="portfolio-caption"
+                ><small>02 / STUDIO</small><strong>Blue, Refined</strong
+                ><em>Light across polished steel <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i></em
+              ></span>
+            </button>
+            <button
+              aria-label="Open skeleton movement detail"
+              class="portfolio-tile"
+              data-category="studio"
+              data-image="assets/images/skeleton.jpg"
+              data-kind="detail"
+            >
+              <img alt="Skeleton watch movement detail" src="assets/images/skeleton.jpg" /><span
+                class="portfolio-caption"
+                ><small>03 / MECHANICS</small><strong>Inside the Motion</strong
+                ><em>Every component has a purpose <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i></em
+              ></span>
+            </button>
+            <button
+              aria-label="Open green dial wristwatch photograph"
+              class="portfolio-tile"
+              data-category="wrist"
+              data-image="assets/images/green.jpg"
+              data-kind="wrist"
+            >
+              <img alt="Green dial watch on wrist" src="assets/images/green.jpg" /><span class="portfolio-caption"
+                ><small>04 / WRIST STUDY</small><strong>A Personal Signature</strong
+                ><em>Designed to be worn <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i></em
+              ></span>
+            </button>
+            <button
+              aria-label="Open black chronograph studio photograph"
+              class="portfolio-tile"
+              data-category="studio"
+              data-image="assets/images/chrono.jpg"
+              data-kind="studio"
+            >
+              <img alt="Black chronograph watch in studio" src="assets/images/chrono.jpg" /><span
+                class="portfolio-caption"
+                ><small>05 / CHRONOGRAPH</small><strong>Precision in Black</strong
+                ><em
+                  >Sporting character, considered finish
+                  <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i></em
+              ></span>
+            </button>
+            <button
+              aria-label="Open rose gold watch detail"
+              class="portfolio-tile"
+              data-category="wrist"
+              data-image="assets/images/rose.jpg"
+              data-kind="detail"
+            >
+              <img alt="Rose gold watch and leather strap detail" src="assets/images/rose.jpg" /><span
+                class="portfolio-caption"
+                ><small>06 / FINISH</small><strong>Warmth &amp; Craft</strong
+                ><em>Materials that catch the light <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i></em
+              ></span>
+            </button>
+            <button
+              aria-label="Open green dial close-up photograph"
+              class="portfolio-tile reveal"
+              data-category="studio"
+              data-image="assets/images/green-closeup.jpg"
+              data-kind="detail"
+            >
+              <img alt="Green sunburst dial close-up" src="assets/images/green-closeup.jpg" /><span
+                class="portfolio-caption"
+                ><small>07 / DIAL STUDY</small><strong>Verdant, Up Close</strong
+                ><em
+                  >Sunburst finish and applied indices
+                  <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i></em
+              ></span>
+            </button>
+            <button
+              aria-label="Open gold dial close-up photograph"
+              class="portfolio-tile reveal"
+              data-category="wrist"
+              data-image="assets/images/gold-closeup.jpg"
+              data-kind="detail"
+            >
+              <img alt="Gold watch dial close-up" src="assets/images/gold-closeup.jpg" /><span class="portfolio-caption"
+                ><small>08 / DIAL STUDY</small><strong>Gold Hour</strong
+                ><em
+                  >Polished bezel, quiet date window <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i></em
+              ></span>
+            </button>
+          </div>
+          <div class="gallery-hint">
+            <span class="gallery-dot"></span> Select any photograph to explore it in full view
+          </div>
+        </section>
+
+        <section id="journal">
+          <div class="section-head">
+            <div class="eyebrow">The TIMESCAPE Journal</div>
+            <h2>A Deeper Appreciation of Time</h2>
+            <p>Stories on watchmaking, design, and the details that endure.</p>
+          </div>
+          <div class="products">
+            <article class="product">
+              <div class="product-info">
+                <small>Watchmaking</small>
+                <h3>The Art of the Automatic Movement</h3>
+                <p>Discover the mechanical ingenuity behind a watch that winds with your motion.</p>
+              </div>
+            </article>
+            <article class="product">
+              <div class="product-info">
+                <small>Design</small>
+                <h3>Why Timeless Design Outlasts Trends</h3>
+                <p>A closer look at proportion, restraint, and enduring style.</p>
+              </div>
+            </article>
+            <article class="product">
+              <div class="product-info">
+                <small>Materials</small>
+                <h3>Sapphire, Steel, and the Details</h3>
+                <p>Understanding the materials that give a fine timepiece its character.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="newsletter">
+          <div class="eyebrow">The TIMESCAPE Dispatch</div>
+          <h2>Time, Well Spent.</h2>
+          <p>Be the first to discover new releases, stories, and private collection updates.</p>
+          <form class="signup" id="signup">
+            <input aria-label="Email address" placeholder="Your email address" required="" type="email" /><button
+              type="submit"
+            >
+              Join Us
+            </button>
+          </form>
+          <p aria-live="polite" id="signupMessage"></p>
+        </section>
+      </main>
+
+      <section class="support-section" id="support">
+        <div class="section-head">
+          <div class="eyebrow">Client care</div>
+          <h2>Support, Made Simple.</h2>
+          <p>Helpful information for choosing, caring for and enquiring about a timepiece.</p>
+        </div>
+        <div class="support-grid">
+          <details class="support-item">
+            <summary>How do I enquire about a watch?</summary>
+            <p>
+              Open a product's details and use the WhatsApp, call or email options in the Contact section, or visit us
+              at Aptech Computer Education North Nazimabad Center.
+            </p>
+          </details>
+          <details class="support-item">
+            <summary>How should I care for my timepiece?</summary>
+            <p>
+              Keep the watch away from strong impacts and magnetic fields. Follow the care and water-resistance guidance
+              supplied with the specific model.
+            </p>
+          </details>
+          <details class="support-item">
+            <summary>How can I request a repair or appraisal?</summary>
+            <p>
+              Use the Contact Us form to describe the watch and the service you need. A real repair or appraisal service
+              must be confirmed by the business.
+            </p>
+          </details>
+          <details class="support-item">
+            <summary>Does online checkout process a real payment?</summary>
+            <p>
+              No. This is an academic front-end demonstration. It does not collect card details, process payments or
+              send orders to a server.
+            </p>
+          </details>
+          <details class="support-item">
+            <summary>Where can I find store details?</summary>
+            <p>
+              We are at Aptech Computer Education North Nazimabad Center, Block-B North Nazimabad Town, Karachi.
+              Business hours are 12:00 AM to 12:00 PM.
+            </p>
+          </details>
+          <details class="support-item">
+            <summary>How do I get warranty information?</summary>
+            <p>
+              Warranty coverage varies by product and has not been verified for this concept catalogue. Please confirm
+              the final policy with the business.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section id="contact" class="contact reveal">
+        <div class="section-head">
+          <div class="eyebrow">Contact Us</div>
+          <h2>Let&rsquo;s Find Your Timepiece</h2>
+          <p>
+            Questions about availability, warranty or a private order? Message us &mdash; we reply fastest on WhatsApp.
+          </p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-cards" id="contactCards"></div>
+          <form class="contact-form" id="contactForm" novalidate>
+            <h3>Send us a message</h3>
+            <div class="cf-row">
+              <input type="text" name="name" placeholder="Your name" required autocomplete="name" /><input
+                type="tel"
+                name="phone"
+                placeholder="Phone / WhatsApp"
+                autocomplete="tel"
+              />
+            </div>
+            <select name="interest" id="contactInterest" aria-label="Interested in"></select>
+            <textarea name="message" rows="4" placeholder="How can we help?" required></textarea>
+            <div class="cf-error" id="cfError" role="alert"></div>
+            <div class="cf-actions">
+              <button type="button" class="btn wa-submit" id="cfWhatsapp">Send on WhatsApp</button
+              ><button type="button" class="btn btn-outline" id="cfEmail">Send by Email</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="timescape-map" id="visit" aria-label="TIMESCAPE location in North Nazimabad, Karachi">
+        <div class="section-head">
+          <div class="eyebrow">FIND US</div>
+          <h2>Visit TIMESCAPE</h2>
+          <p>Aptech Computer Education North Nazimabad Center, Block-B North Nazimabad Town, Karachi.</p>
+        </div>
+        <div class="map-shell">
+          <div class="map-heading">
+            <div>
+              <small>OUR ADDRESS</small>
+              <h3>North Nazimabad, Karachi</h3>
+            </div>
+            <span class="map-pin"><i class="fa-solid fa-circle" aria-hidden="true"></i> &nbsp; NORTH NAZIMABAD</span>
+          </div>
+          <iframe
+            title="Map showing North Nazimabad, Karachi"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=67.0200%2C24.9250%2C67.0600%2C24.9500&layer=mapnik&marker=24.9375%2C67.0400"
+          ></iframe>
+          <div class="map-foot">
+            <span>Aptech North Nazimabad Center · Karachi · Pakistan</span
+            ><a
+              href="https://www.openstreetmap.org/search?query=Aptech%20Computer%20Education%20North%20Nazimabad%20Karachi"
+              target="_blank"
+              rel="noopener"
+              >Open larger map <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="sitemap-section" id="sitemap">
+        <div class="section-head">
+          <div class="eyebrow">Navigate TIMESCAPE</div>
+          <h2>Site Map</h2>
+          <p>Every major area of the website, gathered in one place.</p>
+        </div>
+        <div class="sitemap-grid">
+          <a href="#home">Home <span>01</span></a
+          ><a href="#collection">Products & Price List <span>02</span></a
+          ><a href="#craft">Technology & Craftsmanship <span>03</span></a
+          ><a href="#visit">Store Locator <span>04</span></a
+          ><a href="#portfolio">Gallery & Portfolio <span>05</span></a
+          ><a href="#about">About Us <span>06</span></a
+          ><a href="#support">Support & FAQs <span>07</span></a
+          ><a href="#contact">Contact Us <span>08</span></a>
+        </div>
+      </section>
+
+      <footer>
+        <div>© 2026 TIMESCAPE · Fine Timepieces</div>
+        <div>
+          <a href="#collection">Products</a><a href="#craft">Technology</a><a href="#about">About</a
+          ><a href="#support">Support</a><a href="#sitemap">Sitemap</a><a href="#contact">Contact</a
+          ><a href="#visit">Store Locator</a>
+        </div>
+      </footer>
+
+      <div class="live-ticker" id="liveTicker" aria-label="Current date, time and location ticker">
+        <div class="ticker-track">
+          <span class="ticker-item">TIMESCAPE LIVE</span><span class="ticker-item" id="tickerDate">DATE: …</span
+          ><span class="ticker-item" id="tickerTime">TIME: …</span
+          ><span class="ticker-item" id="tickerLocation">LOCATION: PERMISSION REQUIRED</span
+          ><button type="button" id="locateMe" class="ticker-locate">DETECT LOCATION</button
+          ><span class="ticker-item">PRECISION FOR THE NEXT ERA</span><span class="ticker-item">TIMESCAPE LIVE</span
+          ><span class="ticker-item" id="tickerDateClone">DATE: …</span
+          ><span class="ticker-item" id="tickerTimeClone">TIME: …</span
+          ><span class="ticker-item" id="tickerLocationClone">LOCATION: PERMISSION REQUIRED</span
+          ><button type="button" id="locateMeClone" class="ticker-locate">DETECT LOCATION</button
+          ><span class="ticker-item">PRECISION FOR THE NEXT ERA</span>
+        </div>
+      </div>
+      <div id="cartOverlay"></div>
+
+      <div aria-hidden="true" class="modal-backdrop" id="productModal">
+        <div class="modal-card">
+          <button aria-label="Close" class="modal-close" data-close-modal="">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+          <div class="modal-image">
+            <img alt="Selected timepiece" id="modalProductImage" src="assets/images/blue.jpg" />
+          </div>
+          <div class="modal-copy">
+            <small id="modalProductMeta">TIMESCAPE COLLECTION</small>
+            <h2 id="modalProductName">Timepiece</h2>
+            <p id="modalProductDescription"></p>
+            <div class="modal-price" id="modalProductPrice"></div>
+            <button class="modal-switch" id="modalImageToggle">
+              View close-up <i class="fa-solid fa-arrow-up icon-ne" aria-hidden="true"></i></button
+            ><button class="btn" id="modalAdd">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <div aria-hidden="true" class="modal-backdrop gallery-modal" id="galleryModal">
+        <div class="modal-card">
+          <button aria-label="Close" class="modal-close" data-close-modal="">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+          <div class="modal-image">
+            <img alt="Portfolio photograph" id="galleryModalImage" src="assets/images/blue.jpg" />
+          </div>
+          <div class="modal-copy">
+            <small>TIMESCAPE PORTFOLIO</small>
+            <h2 id="galleryModalTitle">Crafted to be admired</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="cart-panel" id="cartPanel">
+        <button aria-label="Close cart" class="close-cart" id="closeCart">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+        <h3>Your Selection</h3>
+        <div class="cart-items" id="cartItems">Your bag is currently empty.</div>
+        <div class="cart-total"><span>Subtotal</span><strong id="cartTotal">$0</strong></div>
+        <div class="cart-note">Demo storefront · Your selection is saved on this device.</div>
+        <button class="btn" id="checkout" style="width: 100%; margin-top: 18px">Continue to Checkout</button
+        ><a class="wa-btn" id="cartWa" href="#" target="_blank" rel="noopener" style="margin-top: 10px"
+          >Order on WhatsApp</a
+        >
+      </div>
+    </div>
+    <script src="js/store.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/catalog.js"></script>
+
+    <div class="checkout-modal" id="checkoutModal" aria-hidden="true">
+      <div class="checkout-card" id="checkoutCard">
+        <button type="button" class="checkout-close" id="closeCheckout" aria-label="Close">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+        <div id="checkoutBody">
+          <h2>Checkout</h2>
+          <div class="checkout-summary" id="checkoutSummary"></div>
+          <form class="checkout-form" id="checkoutForm">
+            <div class="row">
+              <input type="text" name="name" placeholder="Full Name" required />
+              <input type="email" name="email" placeholder="Email" required />
+            </div>
+            <input class="full" type="text" name="address" placeholder="Shipping Address" required />
+            <div class="row">
+              <input type="text" name="city" placeholder="City" required />
+              <input type="text" name="zip" placeholder="ZIP Code" required />
+            </div>
+            <input class="full" type="text" name="card" placeholder="Card Number" required maxlength="19" />
+            <button type="submit" class="place-order-btn">Place Order</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/checkout.js"></script>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer">
+      <button class="lb-close" id="lbClose" aria-label="Close viewer">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <figure class="lb-stage" id="lbStage">
+        <img id="lbImg" alt="" />
+        <figcaption id="lbCap"></figcaption>
+      </figure>
+      <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+      <div class="lb-bar">
+        <span id="lbCount"></span>
+        <div class="lb-thumbs" id="lbThumbs"></div>
+        <button class="lb-zoom" id="lbZoom">
+          <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> Zoom
+        </button>
+      </div>
+    </div>
+
+    <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+      ><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Chat with us</span></a
+    >
+
+    <script src="js/contact.js"></script>
+    <script src="js/lightbox.js"></script>
+    <script src="js/product-modal.js"></script>
+
+    <script src="js/experience.js"></script>
+    <script src="js/site-requirements.js"></script>
+  </body>
+</html>
